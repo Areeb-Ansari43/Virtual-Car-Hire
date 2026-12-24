@@ -37,7 +37,7 @@
       var nav = doc.createElement('nav');
       nav.className = 'vch-toc';
       nav.setAttribute('aria-label', 'In this guide');
-      var html = '<h2>' + (doc.body.classList.contains('policy') ? 'On this page' : 'In this guide') + '</h2><ol>';
+      var html = '<h2>' + (doc.body.getAttribute('data-toc-label') || (doc.body.classList.contains('policy') ? 'On this page' : 'In this guide')) + '</h2><ol>';
       hs.forEach(function (h, i) {
         if (!h.id) h.id = 's-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
         var t = h.textContent.replace(/^\s*\d+[\.\)]\s*/, '').trim();
