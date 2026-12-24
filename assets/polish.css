@@ -1289,3 +1289,39 @@ html{scroll-behavior:smooth}
 .foot-bot .vch-madeby{ flex-basis:100%; display:flex; justify-content:center; margin-top:2px; }
 .vch-madeby a{ color:#6e6e7a; font-size:11px; letter-spacing:.02em; text-decoration:none; padding:4px 6px; transition:color .2s; }
 .vch-madeby a:hover, .vch-madeby a:focus-visible{ color:#c9ccd3; text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- Guides: "Why Virtual Car Hire" box + cost checker ---------- */
+.vch-why{margin:48px 0 8px;padding:32px clamp(20px,4vw,40px);border-radius:20px;background:#fff7ed;border:1px solid #ffedd5}
+.vch-why__eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c94e00;font-weight:700}
+.vch-why h2{margin:0 0 10px;font-size:clamp(22px,2.4vw,28px);line-height:1.2;border:0;padding:0}
+.vch-why__lead{color:#334155;margin:0 0 20px}
+.vch-why__grid{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.vch-why__grid{grid-template-columns:1fr}}
+.vch-why__grid li{background:#fff;border:1px solid #fde2c7;border-radius:14px;padding:16px 16px 16px 52px;position:relative;margin:0}
+.vch-why__grid li::before{content:none}
+.vch-why__grid i{position:absolute;left:16px;top:18px;color:#f7791f;font-size:20px}
+.vch-why__grid b{display:block;color:#0f172a;font-size:15.5px;margin-bottom:4px}
+.vch-why__grid span{display:block;color:#475569;font-size:14px;line-height:1.55}
+.vch-why__calc{background:#0f1115;color:#e8eaee;border-radius:16px;padding:24px clamp(16px,3vw,28px)}
+.vch-why__calc h3{margin:0 0 6px;color:#fff;font-size:20px}
+.vch-why__calc>p{margin:0 0 16px;color:#c9ccd3;font-size:14.5px}
+.vch-why__fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.vch-why__fields label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#c9ccd3;font-weight:600}
+.vch-why__fields label>span{display:flex;align-items:center;gap:6px;background:#1b1e25;border:1px solid #2c313b;border-radius:10px;padding:0 12px;color:#9aa1ad}
+.vch-why__fields input:focus,.vch-why__fields input:focus-visible{outline:none;box-shadow:none}
+.vch-why__fields input,.vch-why__fields select{width:100%;min-height:44px;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;outline:none}
+.vch-why__fields select{background:#1b1e25;border:1px solid #2c313b;border-radius:10px;padding:0 10px}
+.vch-why__fields select option{color:#0f172a}
+.vch-why__fields label>span:focus-within,.vch-why__fields select:focus{border-color:#f7791f}
+.vch-why__car{grid-column:1/-1}
+.vch-why__result{margin:18px 0 10px;padding:16px 18px;border-radius:12px;background:#1b1e25;color:#fff;font-size:16px;line-height:1.55}
+.vch-why__result strong{color:#f7a35c}
+.vch-why__result a{color:#f7a35c}
+.vch-why__note{margin:0;font-size:12.5px;color:#9aa1ad;line-height:1.5}
+
+/* ---------- Footer: Add to favourites on Google ---------- */
+.vch-gfav{display:inline-flex;align-items:center;gap:10px;margin:4px 0 14px;padding:10px 18px 10px 14px;border-radius:999px;background:#2a2c31;border:1px solid #4a4d55;color:#f1f3f4!important;font-size:14.5px;font-weight:500;text-decoration:none!important;transition:background .2s,border-color .2s}
+.vch-gfav:hover,.vch-gfav:focus-visible{background:#34373d;border-color:#6b6f78}
+.vch-gfav svg{flex:none}
+.vch-why ul.vch-why__grid{padding:0!important;margin-left:0!important}
+.vch-why .vch-why__fields input:focus{outline:none!important}

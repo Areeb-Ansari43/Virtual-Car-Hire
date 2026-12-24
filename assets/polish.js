@@ -562,3 +562,28 @@
     });
   });
 })();
+
+/* ---------- Guides: cost checker ---------- */
+(function () {
+  document.querySelectorAll('[data-vch-calc]').forEach(function (box) {
+    var inputs = box.querySelectorAll('[data-cost]'), sel = box.querySelector('[data-car]'), out = box.querySelector('[data-result]');
+    var gbp = function (n) { return '£' + Math.round(n).toLocaleString('en-GB'); };
+    function update() {
+      var mine = 0, any = false;
+      inputs.forEach(function (i) { var v = parseFloat(i.value); if (v > 0) { mine += v; any = true; } });
+      var opt = sel.options[sel.selectedIndex], ours = parseFloat(sel.value), name = opt.textContent.split(',')[0], url = opt.getAttribute('data-url');
+      if (!any) { out.innerHTML = 'Add your weekly costs to see the difference.'; return; }
+      var diff = mine - ours;
+      var car = '<a href="' + url + '">' + name + '</a>';
+      if (diff > 0) {
+        out.innerHTML = 'You pay <strong>' + gbp(mine) + '</strong> a week now. The ' + car + ' is <strong>' + gbp(ours) + '</strong> a week with insurance, servicing, MOT and breakdown cover included. That could save you <strong>' + gbp(diff) + ' a week</strong>, about <strong>' + gbp(diff * 52) + ' a year</strong>.';
+      } else if (diff === 0) {
+        out.innerHTML = 'You pay <strong>' + gbp(mine) + '</strong> a week now, the same as the ' + car + ', which includes insurance, servicing, MOT and breakdown cover.';
+      } else {
+        out.innerHTML = 'You pay <strong>' + gbp(mine) + '</strong> a week now. The ' + car + ' is <strong>' + gbp(ours) + '</strong> a week, ' + gbp(-diff) + ' more, but with insurance, servicing, MOT and breakdown cover included. Try a different car, or <a href="/whatsapp">ask us on WhatsApp</a> for the best fit.';
+      }
+    }
+    inputs.forEach(function (i) { i.addEventListener('input', update); });
+    sel.addEventListener('change', update);
+  });
+})();
